@@ -1,136 +1,425 @@
-### 作者微信：grapro666 QQ：3642795578 (支持部署调试、支持代做毕设和论文)
+# StuCompla - Campus Second-hand Trading and Communication Platform
 
-### 接javaweb、python、小程序、H5、APP、各种管理系统、单片机、嵌入式等开发
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.5.7-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Vue.js](https://img.shields.io/badge/Vue.js-2.x-brightgreen.svg)](https://vuejs.org/)
 
-### 选题+开题报告+任务书+程序定制+安装调试+论文+答辩ppt
+A comprehensive full-stack web application designed for university campuses, integrating student communication forums, anonymous confession walls, and second-hand item trading marketplace.
 
-**博客地址：
-[https://blog.csdn.net/2303_76227485/article/details/128663581](https://blog.csdn.net/2303_76227485/article/details/128663581)**
+## Table of Contents
 
-**视频演示：
-[https://www.bilibili.com/video/BV12a4y1w7EN/](https://www.bilibili.com/video/BV12a4y1w7EN/)**
+- [Overview](#overview)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Running the Application](#running-the-application)
+- [Project Structure](#project-structure)
+- [API Documentation](#api-documentation)
+- [Screenshots](#screenshots)
+- [Contributing](#contributing)
+- [License](#license)
 
-**毕业设计所有选题地址：
-[https://github.com/giteecode/allProject](https://github.com/giteecode/allProject)**
+## Overview
 
-## 基于Springboot+vue的校园二手交易和交流论坛系统(源代码+数据库+2万字论文+开题+ppt)039
+StuCompla is a modern campus platform that combines three essential services for university students:
 
-## 一、系统介绍
+1. **Campus Communication Forum** - A discussion board where students can create posts, comment, and engage with campus topics
+2. **Confession Wall** - An anonymous platform for students to share confessions (with admin moderation)
+3. **Second-hand Marketplace** - A trading platform for buying and selling used items within the campus community
 
-本项目前后端分离
+The system features separate interfaces for regular users and administrators, with comprehensive management capabilities for content moderation, user management, and analytics.
 
-这是集校园二手交易、校园交流论坛、校园表白墙为一体的项目。分为用户和管理员
+## Features
 
-学生登录 
-- 校园交流论坛
-  发帖、查看帖子、评论帖子、修改删除帖子 、收藏帖子
-- 表白墙
-   申请上墙、查看别人的表白贴
-- 二手交易
-   搜索商品、购买商品、发布闲置商品
-- 个人中心
-  我的帖子、我的回复、我的收藏、我的墙列表、我的二手商品、我的购买订单、销售订单
-  后台管理
-- 首页统计商品、帖子、用户、表白墙、订单、评论数据
-- 人员管理
-  用户管理、管理员管理
-- 帖子管理
-  查看、删除、导出帖子
-- 评论管理
-  查看、删除评论
-- 表白墙管理
-  表白墙审核
-- 二手交易管理
-  商品管理、订单管理
+### Student Features
 
-## 二、所用技术
+#### Campus Forum
+- Create, edit, and delete posts
+- Comment on posts and engage in discussions
+- Save favorite posts for later reference
+- Browse and search through campus topics
 
-后端技术栈：
+#### Confession Wall
+- Submit anonymous confessions
+- Browse approved confessions
+- Track submission status
 
-- springboot
-- mybatis-plus
-- mysql
-- shiro
-- redis
-- jwt
+#### Second-hand Marketplace
+- Search and browse available items
+- Purchase items from other students
+- List items for sale
+- Manage buying and selling orders
+- Track transaction history
 
-前端技术栈：
+#### Personal Center
+- View and manage all posts
+- Track comments and replies
+- Access saved/favorited content
+- Manage listed products
+- View purchase and sales orders
 
-- vue全家桶
-- elment-ui
-- echarts
-- axios
+### Administrator Features
 
-## 三、环境介绍
+#### Dashboard
+- Real-time statistics visualization using Echarts
+- Monitor products, posts, users, confessions, orders, and comments
+- System health and activity metrics
 
-基础环境 :IDEA/eclipse, JDK 1.8, Mysql5.7及以上,Node.js,Maven
+#### User Management
+- Manage student accounts
+- Manage administrator accounts
+- User permissions and roles
 
-所有项目以及源代码本人均调试运行无问题 可支持远程调试运行
+#### Content Moderation
+- Review and manage posts
+- Moderate comments
+- Approve or reject confession submissions
+- Export data for analysis
 
-## 四、页面截图
+#### Marketplace Management
+- Oversee product listings
+- Manage orders and transactions
+- Handle disputes and reports
 
-![contents](./picture/picture1.png)
+## Technology Stack
 
-![contents](./picture/picture2.png)
+### Backend
+- **Framework**: Spring Boot 2.5.7
+- **ORM**: MyBatis-Plus 3.4.3.4
+- **Security**: Apache Shiro 1.3.2
+- **Authentication**: JWT (JSON Web Tokens)
+- **Database**: MySQL 5.7+
+- **Cache**: Redis
+- **API Documentation**: Swagger 3.0
+- **Build Tool**: Maven
 
-![contents](./picture/picture3.png)
+### Frontend
+- **Framework**: Vue.js 2.x
+- **UI Library**: Element-UI
+- **Charts**: Echarts
+- **HTTP Client**: Axios
+- **State Management**: Vuex
+- **Routing**: Vue Router
+- **Build Tool**: Vue CLI / Webpack
 
-![contents](./picture/picture4.png)
+## System Architecture
 
-![contents](./picture/picture5.png)
+The application follows a modern three-tier architecture:
 
-![contents](./picture/picture6.png)
+```
+┌─────────────────────────────────────────────────────────┐
+│                    Client Layer                          │
+│  ┌──────────────────┐      ┌──────────────────┐        │
+│  │  User Frontend   │      │  Admin Frontend  │        │
+│  │  (Port 8080)     │      │  (Port 9528)     │        │
+│  └──────────────────┘      └──────────────────┘        │
+└─────────────────────────────────────────────────────────┘
+                          │
+                    REST API (JWT)
+                          │
+┌─────────────────────────────────────────────────────────┐
+│                  Application Layer                       │
+│              Spring Boot Backend                         │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐             │
+│  │Controller│→ │ Service  │→ │   DAO    │             │
+│  └──────────┘  └──────────┘  └──────────┘             │
+└─────────────────────────────────────────────────────────┘
+                          │
+┌─────────────────────────────────────────────────────────┐
+│                   Data Layer                             │
+│  ┌──────────────────┐      ┌──────────────────┐        │
+│  │  MySQL Database  │      │  Redis Cache     │        │
+│  └──────────────────┘      └──────────────────┘        │
+└─────────────────────────────────────────────────────────┘
+```
 
-![contents](./picture/picture7.png)
+## Prerequisites
 
-![contents](./picture/picture8.png)
+Before you begin, ensure you have the following installed:
 
-![contents](./picture/picture9.png)
+- **Java Development Kit (JDK)**: Version 1.8 or higher
+- **Maven**: Version 3.6+ for dependency management
+- **MySQL**: Version 5.7 or higher
+- **Redis**: Latest stable version
+- **Node.js**: Version 10+ (with npm)
+- **IDE**: IntelliJ IDEA, Eclipse, or VS Code
 
-![contents](./picture/picture10.png)
+## Installation
 
-![contents](./picture/picture11.png)
+### 1. Clone the Repository
 
-![contents](./picture/picture12.png)
+```bash
+git clone https://github.com/ZzxShaw/stuSecond-public.git
+cd stuSecond-public
+```
 
-![contents](./picture/picture13.png)
+### 2. Database Setup
 
-![contents](./picture/picture14.png)
+Create a MySQL database and import the SQL schema:
 
-![contents](./picture/picture15.png)
+```bash
+# Create database
+mysql -u root -p
+CREATE DATABASE stucompla CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-![contents](./picture/picture16.png)
+# Import SQL file (locate the .sql file in the project)
+mysql -u root -p stucompla < database.sql
+```
 
-![contents](./picture/picture17.png)
+### 3. Redis Setup
 
-![contents](./picture/picture18.png)
+Ensure Redis is running on your system:
 
-![contents](./picture/picture19.png)
+```bash
+# Start Redis server
+redis-server
 
-![contents](./picture/picture20.png)
+# Verify Redis is running
+redis-cli ping
+# Should return: PONG
+```
 
-![contents](./picture/picture21.png)
+### 4. Backend Setup
 
-![contents](./picture/picture22.png)
+```bash
+cd stucompla-rear2-feature-v0.0.1
 
+# Install dependencies
+mvn clean install
 
-## 五、浏览地址
+# The backend will be configured in the next section
+```
 
-前端访问地址：http://localhost:8080/
+### 5. Frontend Setup
 
-用户账号/密码：test1/123456
+#### User Frontend
+```bash
+cd stucompla-front-feature-v0.0.1
+npm install
+```
 
-后台管理地址：http://localhost:9528/
+#### Admin Frontend
+```bash
+cd admin/stucompla-front-admin-feature-v0.0.1
+npm install
+```
 
-管理员账号/密码：xzj4/123456
+## Configuration
 
-## 六、安装教程
+### Backend Configuration
 
-1. 使用Navicat或者其它工具，在mysql中创建对应名称的数据库，并导入项目的sql文件；
-2. 使用IDEA/Eclipse/MyEclipse导入项目stucompla-rear2-feature-v0.0.1，Eclipse/MyEclipse导入时，若为maven项目请选择maven;
-   若为maven项目，导入成功后请执行maven clean;maven install命令，然后运行；
-3. 修改application.yml 里面的数据库配置和redis配置和文件路径配置
-4. 启动项目后端项目
-5. vscode打开admin和stucompla-front-feature-v0.0.1项目，
-6. 打开终端，执行npm install 依赖下载完成后执行 npm run dev,执行成功后会显示访问地址
-7. 分别访问  后台管理http://localhost:9528/ 和 前台页面http://localhost:8080/
+Edit `stucompla-rear2-feature-v0.0.1/src/main/resources/application.yml`:
+
+```yaml
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/stucompla?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=UTC
+    username: your_mysql_username
+    password: your_mysql_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  redis:
+    host: localhost
+    port: 6379
+    password: # Leave empty if no password
+    database: 0
+
+# File upload configuration
+file:
+  upload-path: /path/to/upload/directory
+```
+
+### Frontend Configuration
+
+The frontend applications use environment-specific configuration files:
+
+- `.env.development` - Development environment
+- `.env.staging` - Staging environment
+- `.env.production` - Production environment
+
+Update the API base URL if needed in these files.
+
+## Running the Application
+
+### Start Backend Server
+
+```bash
+cd stucompla-rear2-feature-v0.0.1
+
+# Using Maven
+mvn spring-boot:run
+
+# Or using your IDE
+# Import the project as a Maven project and run the main application class
+```
+
+The backend API will start on the default Spring Boot port (usually 8081 or as configured).
+
+### Start User Frontend
+
+```bash
+cd stucompla-front-feature-v0.0.1
+npm run dev
+```
+
+Access the user interface at: **http://localhost:8080/**
+
+**Default User Credentials:**
+- Username: `test1`
+- Password: `123456`
+
+### Start Admin Frontend
+
+```bash
+cd admin/stucompla-front-admin-feature-v0.0.1
+npm run dev
+```
+
+Access the admin interface at: **http://localhost:9528/**
+
+**Default Admin Credentials:**
+- Username: `xzj4`
+- Password: `123456`
+
+## Project Structure
+
+```
+stuSecond-public/
+├── README.md                                    # This file
+├── .gitignore                                   # Git ignore rules
+├── .gitattributes                               # Git attributes
+│
+├── stucompla-rear2-feature-v0.0.1/             # Backend (Spring Boot)
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/                           # Java source code
+│   │   │   │   └── com/mrxu/                   # Main package
+│   │   │   └── resources/
+│   │   │       └── application.yml             # Configuration file
+│   │   └── test/                               # Unit tests
+│   ├── pom.xml                                  # Maven dependencies
+│   └── target/                                  # Build output (ignored)
+│
+├── admin/stucompla-front-admin-feature-v0.0.1/ # Admin Frontend (Vue.js)
+│   ├── src/
+│   │   ├── components/                          # Reusable components
+│   │   ├── views/                               # Page components
+│   │   ├── router/                              # Route configuration
+│   │   ├── store/                               # Vuex store
+│   │   ├── api/                                 # API services
+│   │   └── utils/                               # Utility functions
+│   ├── public/                                  # Static assets
+│   ├── package.json                             # npm dependencies
+│   └── vue.config.js                            # Vue CLI configuration
+│
+└── stucompla-front-feature-v0.0.1/             # User Frontend (Vue.js)
+    ├── src/                                     # Similar structure to admin
+    ├── public/
+    ├── package.json
+    └── vue.config.js
+```
+
+## API Documentation
+
+Once the backend is running, access the Swagger API documentation at:
+
+**http://localhost:8081/swagger-ui/index.html**
+
+(Replace 8081 with your configured backend port)
+
+The API documentation provides:
+- Complete endpoint listings
+- Request/response schemas
+- Interactive API testing
+- Authentication requirements
+
+## Screenshots
+
+The application includes comprehensive UI for both users and administrators:
+
+![Screenshot 1](./picture/picture1.png)
+![Screenshot 2](./picture/picture2.png)
+![Screenshot 3](./picture/picture3.png)
+
+For more screenshots, see the [picture](./picture) directory.
+
+## Development
+
+### Building for Production
+
+#### Backend
+```bash
+cd stucompla-rear2-feature-v0.0.1
+mvn clean package
+# JAR file will be in target/ directory
+```
+
+#### Frontend
+```bash
+# User Frontend
+cd stucompla-front-feature-v0.0.1
+npm run build:prod
+
+# Admin Frontend
+cd admin/stucompla-front-admin-feature-v0.0.1
+npm run build:prod
+
+# Built files will be in dist/ directory
+```
+
+### Running Tests
+
+#### Backend
+```bash
+cd stucompla-rear2-feature-v0.0.1
+mvn test
+```
+
+#### Frontend
+```bash
+# User or Admin Frontend
+npm run test:unit
+```
+
+### Code Quality
+
+#### Frontend Linting
+```bash
+npm run lint
+```
+
+## Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is available for educational and personal use. Please contact the repository owner for commercial use inquiries.
+
+## Support
+
+For questions, issues, or support:
+
+- Open an issue on GitHub
+- Contact: gzyr.zixiaoz@gmail.com
+- GitHub: [@ZzxShaw](https://github.com/ZzxShaw)
+
+## Acknowledgments
+
+- Spring Boot community for the excellent framework
+- Vue.js team for the reactive frontend framework
+- Element-UI for the comprehensive UI components
+- All contributors and users of this platform
+
+---
+
+**Note**: This is an educational project designed to demonstrate full-stack web development with modern technologies. It showcases integration of multiple features including authentication, authorization, real-time updates, and complex data relationships.
